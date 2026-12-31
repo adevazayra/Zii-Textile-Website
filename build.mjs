@@ -27,6 +27,8 @@ const walk = (p) => fs.readdirSync(p, { withFileTypes: true }).forEach((e) => (e
 walk(path.join(root, 'src'));
 const cands = new Set();
 for (const f of files) for (const t of fs.readFileSync(f, 'utf8').split(/[\s"'`{}()<>,;]+/)) if (t && t.length < 80) cands.add(t);
+// kelas arbitrer yang memuat tanda kurung/koma, mis. w-[min(380px,calc(100vw-32px))] dan accent-[var(--accent)]
+for (const f of files) for (const m of fs.readFileSync(f, 'utf8').matchAll(/[\w:-]+-\[[^\]\s"'`]*\([^\]\s"'`]*\]/g)) cands.add(m[0]);
 
 const base = path.join(NM, 'tailwindcss');
 const css = fs.readFileSync(path.join(root, 'src/index.css'), 'utf8');
